@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Glowup: Edit Any Website, Edits Stick",
+  "version": "1.3.3",
+  "short_name": "Glowup",
+  "description": "Inspect element, but it sticks. Restyle, rewrite or hide anything on a site and it stays that way after every reload.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Glowup (Alt+Shift+E)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": { "default": "Alt+Shift+E" },
+      "description": "Open or close the inspector panel"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/boot.js",
+        "src/selector.js",
+        "src/store.js",
+        "src/engine.js",
+        "src/ui-style.js",
+        "src/ui.js",
+        "src/main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

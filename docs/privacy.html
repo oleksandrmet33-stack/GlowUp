@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Glowup</title>
+  <meta name="description" content="Glowup stores your edits locally in your browser and collects nothing.">
+  <meta name="theme-color" content="#171615">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .doc { padding: 96px 0 120px; }
+    .doc .wrap { max-width: 720px; }
+    .doc h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -.04em; }
+    .doc .updated { margin-top: 14px; color: var(--on-ink-faint); font-size: 13px; }
+    .doc h2 { font-size: 20px; letter-spacing: -.015em; margin: 44px 0 10px; }
+    .doc p, .doc li { color: var(--on-ink-muted); }
+    .doc ul { padding-left: 20px; }
+    .doc li + li { margin-top: 6px; }
+    .doc code { color: var(--on-ink); }
+    .doc a { color: var(--accent); }
+    .tldr { margin-top: 36px; padding: 20px 22px; border: 1px solid var(--ink-line-2); border-radius: 10px; background: var(--ink-2); color: var(--on-ink); }
+    .tldr b { color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <header class="nav scrolled">
+    <div class="wrap nav-in">
+      <a class="brand" href="./" aria-label="Glowup home">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.28" fill="#FF5B2E"/><path d="M5.7 8.88V5.7H8.88M15.12 5.7H18.3V8.88M18.3 15.12V18.3H15.12M8.88 18.3H5.7V15.12" fill="none" stroke="#161514" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M9.78 7.52 L9.78 15.2 L11.79 13.28 L13.23 16.16 L14.67 15.49 L13.23 12.61 L16.11 12.61Z" fill="#161514" stroke="none"/></svg>
+        <span>Glowup</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary"><a href="./">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="wrap">
+      <p class="kicker mono">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="updated mono">Last updated: December 7, 2026</p>
+
+      <div class="tldr"><b>Short version</b>Glowup keeps your edits on your own computer. It has no servers, makes no network requests, and collects nothing.</div>
+
+      <h2>What Glowup does</h2>
+      <p>Glowup is a browser extension that lets you change how web pages look in your own browser, and keeps those changes after you reload.</p>
+
+      <h2>What Glowup stores</h2>
+      <p>Only on your device, in the browser's local extension storage (<code>chrome.storage.local</code>):</p>
+      <ul>
+        <li>Your edits: the CSS selectors of elements you changed, the text, HTML, styles and attributes you set, whether an element is hidden or deleted, and the original values needed to undo each change.</li>
+        <li>Custom CSS and text replacement rules you add for a site.</li>
+        <li>Your preferences: theme, default scope, panel position, and which sites you paused.</li>
+      </ul>
+
+      <h2>What Glowup collects</h2>
+      <p>Nothing. Glowup has no servers, makes no network requests, uses no analytics or tracking, and never sends, sells or shares data with anyone.</p>
+
+      <h2>Page content</h2>
+      <p>To reapply your edits, Glowup runs on the pages you visit and looks up the edits saved for that site. Text replacement rules are applied by scanning page text inside your browser. Glowup does not record or transmit what you browse.</p>
+
+      <h2>Export and import</h2>
+      <p>If you export your edits, the JSON file is saved to your computer, and goes wherever you choose to put it.</p>
+
+      <h2>Deleting your data</h2>
+      <p>Use <em>Reset all</em> in the Saved tab, or uninstall the extension. Uninstalling removes everything Glowup stored.</p>
+
+      <h2>This website</h2>
+      <p>This site uses no cookies, no analytics and no third-party requests; its fonts are self-hosted. The "Try it" playground saves your practice edits in your own browser's <code>localStorage</code>, and the Reset button clears them.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy: <a href="mailto:adam@nodeproxies.xyz">adam@nodeproxies.xyz</a></p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in mono"><span>© 2026 Glowup · MIT License</span><nav aria-label="Footer"><a href="./">Home</a><a href="mailto:adam@nodeproxies.xyz">Contact</a></nav></div>
+  </footer>
+</body>
+</html>

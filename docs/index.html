@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glowup — Edit any website. It stays edited.</title>
+  <meta name="description" content="Glowup is a Chrome extension that lets you change any website — text, styles, attributes, hide or delete elements — and keeps your changes every time you come back.">
+  <meta name="theme-color" content="#171615">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Glowup — Edit any website. It stays edited.">
+  <meta property="og:description" content="Inspect element, but your changes survive the reload. Local-only, no account, no tracking.">
+  <meta property="og:image" content="https://oleksandrmet33-stack.github.io/glowup/assets/og.png">
+  <meta property="og:url" content="https://oleksandrmet33-stack.github.io/glowup/">
+  <link rel="canonical" href="https://oleksandrmet33-stack.github.io/glowup/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icon-128.png">
+  <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Glowup home">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.28" fill="#FF5B2E"/><path d="M5.7 8.88V5.7H8.88M15.12 5.7H18.3V8.88M18.3 15.12V18.3H15.12M8.88 18.3H5.7V15.12" fill="none" stroke="#161514" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M9.78 7.52 L9.78 15.2 L11.79 13.28 L13.23 16.16 L14.67 15.49 L13.23 12.61 L16.11 12.61Z" fill="#161514" stroke="none"/></svg>
+        <span>Glowup</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#try">Try it</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a data-link="repo" href="https://github.com/">GitHub</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" data-link="store" href="#install">Add to Chrome</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ───────────── HERO ───────────── -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow mono"><span class="dot"></span> Chrome extension · free · local-only</p>
+        <h1 class="hero-title">Edit any website.<br><span class="accent-line">It stays edited.</span></h1>
+        <p class="hero-sub">Inspect element, except your changes survive the reload. Rewrite text, restyle anything, delete the junk. Glowup puts it back every time you visit.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" data-link="store" href="#install">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+            Add to Chrome — it's free
+          </a>
+          <a class="btn btn-ghost" href="#try">Try it on this page <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="hero-meta mono" aria-label="Highlights">
+          <li>No account</li><li>No tracking</li><li>Works on any site</li><li>Open source</li>
+        </ul>
+      </div>
+
+      <!-- Live demo: scripted, replays itself -->
+      <div class="wrap demo-wrap">
+        <figure class="browser" id="demo" aria-label="Animated demo: Glowup editing a website and the edits surviving a reload">
+          <div class="browser-bar">
+            <span class="bar-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="url mono"><svg class="reload" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></svg><span>nimbus.app</span></div>
+            <span class="ext-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5.28" fill="#FF5B2E"/><path d="M5.7 8.88V5.7H8.88M15.12 5.7H18.3V8.88M18.3 15.12V18.3H15.12M8.88 18.3H5.7V15.12" fill="none" stroke="#161514" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M9.78 7.52 L9.78 15.2 L11.79 13.28 L13.23 16.16 L14.67 15.49 L13.23 12.61 L16.11 12.61Z" fill="#161514" stroke="none"/></svg><b class="badge">0</b></span>
+          </div>
+          <div class="viewport">
+            <div class="site" data-site></div>
+            <div class="hl hl-hover" aria-hidden="true"><span class="hl-label mono"></span></div>
+            <div class="hl hl-sel" aria-hidden="true"></div>
+            <div class="mini-panel" aria-hidden="true">
+              <div class="mp-head"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5.28" fill="#FF5B2E"/><path d="M5.7 8.88V5.7H8.88M15.12 5.7H18.3V8.88M18.3 15.12V18.3H15.12M8.88 18.3H5.7V15.12" fill="none" stroke="#161514" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M9.78 7.52 L9.78 15.2 L11.79 13.28 L13.23 16.16 L14.67 15.49 L13.23 12.61 L16.11 12.61Z" fill="#161514" stroke="none"/></svg><b>Glowup</b><span class="mono">nimbus.app</span><i class="mp-dirty"></i></div>
+              <div class="mp-target mono"><span class="mp-tag">—</span><span class="mp-state">select an element</span></div>
+              <div class="mp-tabs mono"><span class="on">Content</span><span>Style</span><span>Site</span><span>Saved</span></div>
+              <div class="mp-field mono"><span class="mp-text"></span><i class="caret"></i></div>
+              <div class="mp-row mono"><span class="mp-sw"></span><span>color</span><span class="mp-val">—</span></div>
+              <div class="mp-foot"><span class="mp-ic"></span><span class="mp-ic"></span><span class="grow"></span><span class="mp-save mono">Save ⌘S</span></div>
+            </div>
+            <div class="cmp-pill mono" aria-hidden="true">Original page <em>press C to return</em></div>
+            <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v16.5l4.6-4.4 3.2 6.4 3.1-1.5-3.2-6.3H19z"/></svg>
+          </div>
+          <figcaption class="demo-cap mono"><span class="step-dot"></span><span class="demo-step">Pick an element</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ───────────── USE CASES STRIP ───────────── -->
+    <section class="strip" aria-label="What people use Glowup for">
+      <div class="wrap strip-in mono">
+        <span>Kill cookie banners</span><span>Rename anything</span><span>Fix tiny fonts</span><span>Delete the ads</span><span>Dark-mode a site</span><span>Mock up redesigns</span>
+      </div>
+    </section>
+
+    <!-- ───────────── FEATURES ───────────── -->
+    <section class="paper" id="features">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker mono">01 / Features</p>
+          <h2>Everything inspect element does.<br>Plus the part where it sticks.</h2>
+        </header>
+
+        <div class="grid">
+          <article class="card span-2">
+            <div class="card-art art-content" aria-hidden="true">
+              <div class="ac-line mono"><span class="t">h1</span> <span class="muted">#hero</span></div>
+              <div class="ac-edit"><s>Notes that think as fast as you do.</s><span>Notes that think <mark>faster than you.</mark></span></div>
+            </div>
+            <h3>Rewrite text and HTML</h3>
+            <p>Change words in a side editor, or click <em>Edit on page</em> and type straight into the website.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-style" aria-hidden="true">
+              <div class="sr mono"><i style="--c:#7c3aed"></i>color<b>#7c3aed</b></div>
+              <div class="sr mono"><i></i>font-size<b>28px</b></div>
+              <div class="sr mono"><i></i>radius<b>99px</b></div>
+            </div>
+            <h3>Restyle anything</h3>
+            <p>Any CSS property, with color pickers. Applied with <code>!important</code> so the site can't fight back.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-hide" aria-hidden="true">
+              <div class="banner"><span>We value your privacy ✕</span></div>
+              <div class="banner b2"><span>SALE ENDS SOON!!!</span></div>
+              <div class="keys mono"><kbd>⇧</kbd> click · hide <kbd>⌥</kbd> click · delete</div>
+            </div>
+            <h3>Hide or delete elements</h3>
+            <p>Shift-click to hide, Alt-click to delete. One click each, saved instantly. Gone on every visit.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-replace" aria-hidden="true">
+              <div class="rp mono"><span>Nimbus</span><i>→</i><span>My Notes</span><b>W</b></div>
+              <div class="rp mono"><span>Elon</span><i>→</i><span>that guy</span><b>Aa</b></div>
+            </div>
+            <h3>Find &amp; replace, site-wide</h3>
+            <p>Swap words on every page of a site, including text that loads later. Match case and whole-word options.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-css" aria-hidden="true">
+<pre class="mono"><span class="c">/* every page */</span>
+body {
+  font-family: <b>Georgia</b>;
+  max-width: <b>72ch</b>;
+}</pre>
+            </div>
+            <h3>Custom CSS per site</h3>
+            <p>Write a stylesheet once and it follows you across the whole domain.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-compare">
+              <button class="toggle mono" type="button" aria-pressed="false" data-compare-toggle>
+                <span>Edited</span><span>Original</span>
+              </button>
+              <div class="cmp-sample" aria-hidden="true"><b data-a="Free. For real." data-b="$29 / month">Free. For real.</b></div>
+            </div>
+            <h3>Original vs edited</h3>
+            <p>Press <kbd>C</kbd> to flip between the real site and your version. Press again to come back.</p>
+          </article>
+
+          <article class="card span-2 card-row">
+            <div class="card-art art-list" aria-hidden="true">
+              <div class="li mono"><span class="sw on"></span>div.promo<em>hidden</em></div>
+              <div class="li mono"><span class="sw on"></span>a.cta<em>2 styles</em></div>
+              <div class="li mono"><span class="sw"></span>h1<em>text</em></div>
+            </div>
+            <div>
+              <h3>Stay in control</h3>
+              <p>Every edit is listed per site. Switch any one off without deleting it, pause a whole site, reset everything, or export your edits to a file and import them anywhere.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── PLAYGROUND ───────────── -->
+    <section class="dark" id="try">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker mono">02 / Try it</p>
+          <h2>Go on, break this page.</h2>
+          <p class="lede">Click anything in the fake website below. Change it, hide it, delete it. Then hit <b>Reload</b>. Your edits come back, just like with the extension. They're saved in your browser only.</p>
+        </header>
+
+        <div class="pg">
+          <div class="pg-bar">
+            <div class="url mono"><span>nimbus.app / playground</span></div>
+            <span class="pg-count mono" aria-live="polite">0 edits saved</span>
+            <button class="btn btn-sm btn-ghost-dark" type="button" data-pg="reset">Reset</button>
+            <button class="btn btn-sm btn-primary" type="button" data-pg="reload">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></svg>Reload
+            </button>
+          </div>
+          <div class="pg-view">
+            <div class="site site-pg" data-pg-site></div>
+            <div class="hl hl-hover pg-hover" aria-hidden="true"><span class="hl-label mono"></span></div>
+            <div class="pg-tools" role="toolbar" aria-label="Edit selected element" hidden>
+              <span class="pg-tag mono"></span>
+              <button type="button" data-tool="text" title="Edit text">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L8 20H4v-4z"/></svg><span>Text</span></button>
+              <span class="pg-colors" role="group" aria-label="Text color">
+                <button type="button" data-tool="color" data-color="#E54A1D" aria-label="Vermilion"></button>
+                <button type="button" data-tool="color" data-color="#2563EB" aria-label="Blue"></button>
+                <button type="button" data-tool="color" data-color="#16A34A" aria-label="Green"></button>
+                <button type="button" data-tool="color" data-color="#9333EA" aria-label="Purple"></button>
+              </span>
+              <button type="button" data-tool="hide" title="Hide">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.6A10 10 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.8M6.4 6.9A16 16 0 0 0 2.5 12s3.5 6.5 9.5 6.5a9.4 9.4 0 0 0 4.6-1.2"/></svg><span>Hide</span></button>
+              <button type="button" data-tool="delete" title="Delete" class="danger">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"/></svg><span>Delete</span></button>
+            </div>
+            <div class="pg-reloading mono" aria-hidden="true">Reloading…</div>
+          </div>
+        </div>
+        <p class="pg-hint mono">Tip: click a heading, hit <b>Text</b>, type, then click outside. Reload. Still there.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── HOW IT WORKS ───────────── -->
+    <section class="paper" id="how">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker mono">03 / How it works</p>
+          <h2>Three keys and you're dangerous.</h2>
+        </header>
+        <ol class="steps">
+          <li>
+            <span class="num mono">1</span>
+            <div class="keys-big mono"><kbd>Alt</kbd><kbd>⇧</kbd><kbd>E</kbd></div>
+            <h3>Open Glowup</h3>
+            <p>On any site, from the shortcut or the toolbar icon. A small panel docks in the corner.</p>
+          </li>
+          <li>
+            <span class="num mono">2</span>
+            <div class="keys-big mono"><kbd>P</kbd></div>
+            <h3>Pick and change</h3>
+            <p>Hover, click, edit. Arrow keys jump to the parent or child. Everything previews live.</p>
+          </li>
+          <li>
+            <span class="num mono">3</span>
+            <div class="keys-big mono"><kbd>⌘</kbd><kbd>S</kbd></div>
+            <h3>Save. Forget about it.</h3>
+            <p>Next visit, next reload, next week, Glowup reapplies your edits before you notice.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ───────────── PRIVACY ───────────── -->
+    <section class="dark" id="privacy">
+      <div class="wrap priv">
+        <header class="sec-head">
+          <p class="kicker mono">04 / Privacy</p>
+          <h2>Your edits never leave your computer.</h2>
+          <p class="lede">Glowup has no servers. It doesn't make a single network request. There is nothing to sign up for and nothing to track.</p>
+          <a class="link mono" href="privacy.html">Read the privacy policy →</a>
+        </header>
+        <div class="ledger mono" role="table" aria-label="What Glowup stores">
+          <div class="lr lh" role="row"><span role="columnheader">What</span><span role="columnheader">Where</span></div>
+          <div class="lr" role="row"><span role="cell">Your edits</span><span role="cell">chrome.storage.local</span></div>
+          <div class="lr" role="row"><span role="cell">Custom CSS &amp; text rules</span><span role="cell">chrome.storage.local</span></div>
+          <div class="lr" role="row"><span role="cell">Panel position, theme</span><span role="cell">chrome.storage.local</span></div>
+          <div class="lr" role="row"><span role="cell">Analytics</span><span role="cell" class="none">none</span></div>
+          <div class="lr" role="row"><span role="cell">Account</span><span role="cell" class="none">none</span></div>
+          <div class="lr" role="row"><span role="cell">Network requests</span><span role="cell" class="none">zero</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── SCREENSHOTS ───────────── -->
+    <section class="paper" id="shots">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker mono">05 / The panel</p>
+          <h2>Built like a tool, not a toy.</h2>
+        </header>
+        <div class="shots" role="tablist" aria-label="Screenshots">
+          <button role="tab" aria-selected="true" data-shot="0" class="mono">Style</button>
+          <button role="tab" aria-selected="false" data-shot="1" class="mono">Site</button>
+          <button role="tab" aria-selected="false" data-shot="2" class="mono">Saved</button>
+          <button role="tab" aria-selected="false" data-shot="3" class="mono">Light theme</button>
+        </div>
+        <div class="shot-frame">
+          <img src="assets/screenshot-2-style.png" data-srcs="assets/screenshot-2-style.png|assets/screenshot-4-site.png|assets/screenshot-3-saved.png|assets/screenshot-5-compare-light.png" alt="Glowup panel editing styles on a website" width="1280" height="800" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── FAQ ───────────── -->
+    <section class="dark" id="faq">
+      <div class="wrap faq-wrap">
+        <header class="sec-head">
+          <p class="kicker mono">06 / FAQ</p>
+          <h2>Questions, answered.</h2>
+        </header>
+        <div class="faq">
+          <details><summary>Does it change the website for other people?</summary><p>No. Everything happens in your own browser. The real website, and what anyone else sees, stays exactly the same.</p></details>
+          <details><summary>What happens when a site redesigns?</summary><p>Edits find elements by their position on the page. If the site changes its layout, an edit can stop matching. It shows up as "not on page" in your Saved list, and you can point it at the right element again.</p></details>
+          <details><summary>Does it work on React / Vue / single-page apps?</summary><p>Yes. Glowup watches for the page redrawing itself and reapplies your edits, including when the URL changes without a full reload. On React-heavy pages, prefer Hide over Delete for things that re-render a lot.</p></details>
+          <details><summary>Can I edit just one page instead of the whole site?</summary><p>Yes. Edits apply to the whole site by default. Flip the scope toggle in the footer to limit an edit to the current page, or change the default in the Site tab.</p></details>
+          <details><summary>How do I undo everything?</summary><p>Switch individual edits off, pause the whole site, or hit Reset all in the Saved tab. Uninstalling removes everything Glowup ever stored.</p></details>
+          <details><summary>Why does it need access to all sites?</summary><p>So it can reapply your edits the moment a page loads, on whatever site you edited. It only reads the edits saved for the site you're on, and sends nothing anywhere.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── INSTALL CTA ───────────── -->
+    <section class="cta" id="install">
+      <div class="wrap cta-in">
+        <svg class="cta-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.28" fill="#FF5B2E"/><path d="M5.7 8.88V5.7H8.88M15.12 5.7H18.3V8.88M18.3 15.12V18.3H15.12M8.88 18.3H5.7V15.12" fill="none" stroke="#161514" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M9.78 7.52 L9.78 15.2 L11.79 13.28 L13.23 16.16 L14.67 15.49 L13.23 12.61 L16.11 12.61Z" fill="#161514" stroke="none"/></svg>
+        <h2>The internet, your way.</h2>
+        <p>Free, open source, and private by design.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" data-link="store" href="#install">Add to Chrome</a>
+          <a class="btn btn-ghost-dark btn-lg" data-link="repo" href="https://github.com/">View source</a>
+        </div>
+        <p class="small mono" data-store-pending>Chrome Web Store listing pending review. Meanwhile, grab the zip from <a data-link="releases" href="https://github.com/">GitHub Releases</a> and load it unpacked.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in mono">
+      <span>© <span data-year>2026</span> Glowup · MIT License</span>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a data-link="repo" href="https://github.com/">GitHub</a>
+        <a data-link="issues" href="https://github.com/">Report a bug</a>
+        <a href="mailto:adam@nodeproxies.xyz">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <template id="site-tpl">
+    <div class="s-nav"><span class="s-logo">nimbus</span><span class="s-links"><span>Product</span><span>Pricing</span><span>Docs</span></span><span class="s-btn s-cta">Start free</span></div>
+    <div class="s-cookie"><span>We use cookies to improve your experience. And to sell your data.</span><span class="s-btn s-small">Accept all</span></div>
+    <div class="s-hero">
+      <span class="s-eyebrow">New · v4.2</span>
+      <h4 class="s-h1">Notes that think as fast as you do.</h4>
+      <p class="s-lead">Capture ideas, link them together, and find anything in a second.</p>
+      <div class="s-btns"><span class="s-btn s-primary">Get started</span><span class="s-btn s-secondary">Watch demo</span></div>
+    </div>
+    <div class="s-cards">
+      <div class="s-card"><b>Instant search</b><span>Every note, in milliseconds.</span></div>
+      <div class="s-card"><b>Backlinks</b><span>See how ideas connect.</span></div>
+      <div class="s-card"><b>Offline first</b><span>Works on a plane.</span></div>
+    </div>
+  </template>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
