@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://oleksandrmet33-stack.github.io/glowup/">Website</a> ·
-  <a href="https://oleksandrmet33-stack.github.io/glowup/#try">Try it in your browser</a> ·
+  <a href="https://oleksandrmet33-stack.github.io/GlowUp/">Website</a> ·
+  <a href="https://oleksandrmet33-stack.github.io/GlowUp/#try">Try it in your browser</a> ·
   <a href="../../releases/latest">Download</a> ·
-  <a href="https://oleksandrmet33-stack.github.io/glowup/privacy.html">Privacy</a>
+  <a href="https://oleksandrmet33-stack.github.io/GlowUp/privacy.html">Privacy</a>
 </p>
 
 ---
