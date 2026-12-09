@@ -5,7 +5,7 @@
   // ── Edit these two once the repo and the store listing exist ──────────────
   const CONFIG = {
     repo: 'https://github.com/oleksandrmet33-stack/GlowUp',
-    store: '', // e.g. https://chromewebstore.google.com/detail/glowup/<id>  (empty = link to GitHub Releases)
+    store: 'https://chromewebstore.google.com/detail/glowup-edit-any-website-e/ekjogeegglklicdlmjbglcnnnbhepahb',
   };
   // ───────────────────────────────────────────────────────────────────────────
 
