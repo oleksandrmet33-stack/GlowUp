@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/glowup-edit-any-website-e/ekjogeegglklicdlmjbglcnnnbhepahb"><b>Add to Chrome</b></a> ·
   <a href="https://oleksandrmet33-stack.github.io/GlowUp/">Website</a> ·
   <a href="https://oleksandrmet33-stack.github.io/GlowUp/#try">Try it in your browser</a> ·
   <a href="../../releases/latest">Download</a> ·
@@ -32,7 +33,7 @@ Edits re-apply on every visit, including on single-page apps that redraw themsel
 
 ## Install
 
-**Chrome Web Store:** listing pending review.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/glowup-edit-any-website-e/ekjogeegglklicdlmjbglcnnnbhepahb)** (recommended)
 
 **Manually:**
 1. Download `glowup-<version>.zip` from [Releases](../../releases/latest) and unzip it, or clone this repo.
